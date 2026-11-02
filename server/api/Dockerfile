@@ -1,1 +1,1 @@
-FROM python:3.2-alpine
+FROM python:3.12-alpine
