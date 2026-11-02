@@ -5,13 +5,13 @@ services:
     build:
       context: ./admin
       dockerfile: Dockerfile
-    container_name: admin
+    container_name: admin_system
     ports:
       - "90:80"
   client:
     build:
       context: ./client
       dockerfile: Dockerfile
-    container_name: client
+    container_name: client_system
     ports:
       - "91:80"
