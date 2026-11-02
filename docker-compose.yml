@@ -1,17 +1,17 @@
-name: na_system
+name: oeb_mengly_e20221246
 
 services:
   admin:
     build:
       context: ./admin
       dockerfile: Dockerfile
-    container_name: admin_system
+    container_name: admin_e20221246
     ports:
       - "90:80"
   client:
     build:
       context: ./client
       dockerfile: Dockerfile
-    container_name: client_system
+    container_name: client_e20221246
     ports:
       - "91:80"
