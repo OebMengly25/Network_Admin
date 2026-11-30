@@ -1,3 +1,3 @@
-FROM postgresql:latest
+FROM postgres:latest
 
 EXPOSE 5432
