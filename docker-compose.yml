@@ -10,8 +10,20 @@ services:
       - "90:80"
   client:
     build:
-      context: ./client
       dockerfile: Dockerfile
+      context: ./client
     container_name: client_e20221246
     ports:
       - "91:80"
+  postgresql:
+    build:
+      context: .
+      dockerfile: postgresql/Dockerfile
+    container_name: postgresql
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=database
+
+    ports:
+    - "5432:5432"
