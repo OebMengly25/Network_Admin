@@ -27,3 +27,14 @@ services:
 
     ports:
     - "5432:5432"
+
+  mongodb:
+    build:
+      context: .
+      dockerfile: mongodb/Dockerfile
+    container_name: mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+    ports:
+      - "27017:27017"
