@@ -42,6 +42,6 @@ services:
     build:
       context: .
       dockerfile: fastapi/dockerfile
-    container_name: fastapi
+    container_name: fastapi_mengly
     ports:
       - "1246:8000"
