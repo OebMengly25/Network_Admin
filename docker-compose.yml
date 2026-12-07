@@ -38,3 +38,10 @@ services:
       - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
     ports:
       - "27017:27017"
+  fastapi:
+    build:
+      context: .
+      dockerfile: fastapi/dockerfile
+    container_name: fastapi
+    ports:
+      - "1246:8000"
