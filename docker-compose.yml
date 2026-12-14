@@ -45,3 +45,10 @@ services:
     container_name: fastapi_mengly
     ports:
       - "1246:8000"
+  express:
+    build:
+      context: .
+      dockerfile: express/dockerfile
+    container_name: express_mengly
+    ports:
+      - "3000:3000"   
