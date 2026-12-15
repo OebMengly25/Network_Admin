@@ -5,7 +5,7 @@ PROTOCOL = "mongodb"
 USERNAME = "admin"
 PASSWORD = "adminadmin"
 HOST = "localhost"
-PORT = 27017
+PORT = 15054
 
 client = MongoClient(f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}")
 db = client["database"]
@@ -50,9 +50,9 @@ def update_user(id, username, password):
 
 
 if __name__ == "__main__":
-    create_collection("user")
-    create_user("mengly", "mengly123")
-    #read_user()
-    #delete_user("6b1f9384e985a2e11025bf44")
-    #update_user("6b1f9b3d2b1183f6654e57c8", "a2222", "abc123")
+    #create_collection("user")
+    #reate_user("mengly", "mengly123")
+    read_user()
+    #elete_user("6b2100c3b5c77971e0babc0b")
+   #update_user("6b2100a6974b2513135f1a97", "OEB MENGLY", "0976792272")
     print(db.list_collection_names())
