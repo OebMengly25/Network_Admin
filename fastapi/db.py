@@ -50,9 +50,9 @@ def update_user(id, username, password):
 
 
 if __name__ == "__main__":
-    #create_collection("user")
-    #reate_user("mengly", "mengly123")
-    read_user()
-    #elete_user("6b2100c3b5c77971e0babc0b")
+    create_collection("user")
+    create_user("mengly", "mengly123")
+   #read_user()
+    #delete_user("6b2100c3b5c77971e0babc0b")
    #update_user("6b2100a6974b2513135f1a97", "OEB MENGLY", "0976792272")
     print(db.list_collection_names())
