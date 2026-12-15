@@ -32,7 +32,7 @@ services:
     build:
       context: .
       dockerfile: mongodb/Dockerfile
-    container_name: mongodb_mengly
+    container_name: mongod_Mengly_e20221246
     environment:
       - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
       - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
