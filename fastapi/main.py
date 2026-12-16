@@ -3,6 +3,12 @@ from db import *
 
 app = FastAPI()
 
+@app.post("/create_collection")
+async def _(name: str):
+    create_collection(name)
+    return "created"
+
+
 
 @app.post("/create_user")
 async def _(username: str, password: str):
