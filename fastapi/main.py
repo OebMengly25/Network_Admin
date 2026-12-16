@@ -4,23 +4,6 @@ from db import *
 app = FastAPI()
 
 
-@app.get("/")
-def read_root():
-    return {"message": "OEB MENGLY "}
-
-
-@app.post("/")
-async def root(name: str, age: int):
-    return {"message": f"Hello {name}, you are {age} years old."}
-
-
-from fastapi import FastAPI
-from db import *
-
-
-app = FastAPI()
-
-
 @app.post("/create_user")
 async def _(username: str, password: str):
     create_user(username, password)
