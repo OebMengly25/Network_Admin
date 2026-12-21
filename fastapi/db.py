@@ -1,11 +1,12 @@
 from bson import ObjectId
 from pymongo import MongoClient
 import pymongo
-PROTOCOL = "mongodb"
-USERNAME = "admin"
-PASSWORD = "adminadmin"
-HOST = "mongodb"
-PORT = 27017
+import os
+PROTOCOL = os.getenv("MONGO_PROTOCOL", "mongodb")
+USERNAME = os.getenv("MONGO_USERNAME", "admin")
+PASSWORD = os.getenv("MONGO_PASSWORD", "adminadmin")
+HOST = os.getenv("MONGO_HOST", "mongodb")
+PORT = int(os.getenv("MONGO_PORT", "27017"))
 DATABASE = "database"
 
 client = MongoClient(f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}")
@@ -48,6 +49,17 @@ def update_user(id, username, password):
         }
     })
     print("updated")
+
+def sign_up(username: str, password: str):
+    db["user"].insert_one({
+        "username": username,
+        "password": password
+    })
+    print("sign up")
+
+
+
+
 
 
 if __name__ == "__main__":

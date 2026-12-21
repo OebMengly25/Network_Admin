@@ -43,6 +43,12 @@ services:
       context: .
       dockerfile: fastapi/dockerfile
     container_name: fastapi_mengly
+    environment:
+      - MONGO_HOST=mongodb
+      - MONGO_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
+      - MONGO_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+    depends_on:
+      - mongodb
     ports:
       - "7463:8000"
   express:
