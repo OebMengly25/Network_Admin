@@ -1,17 +1,13 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Response, status
 from db import *
+
+# from starlette.status import * // from =status.HTTP_202_ACCEPTED to =HTTP_202_ACCEPTED
 
 app = FastAPI()
 
-@app.post("/create_collection")
-async def _(name: str):
-    create_collection(name)
-    return "created"
-
-
 
 @app.post("/create_user")
-async def _(username: str, password: str):
+async def _(username, password):
     create_user(username, password)
     return "created"
 
@@ -25,10 +21,9 @@ async def _():
             {
                 "_id": str(doc["_id"]),
                 "username": doc["username"],
-                "password": doc["password"]
+                "password": doc["password"],
             }
         )
-
     return result
 
 
@@ -42,3 +37,19 @@ async def _(id, username, password):
 async def _(id):
     delete_user(id)
     return "deleted"
+
+
+@app.post("/sign_up")
+async def _(username, password):
+    if sign_up(username, password):
+        return Response(status_code=201)
+    else:
+        return Response(status_code=409)
+
+
+@app.post("/sign_in")
+async def _(username, password):
+    if sign_in(username, password):
+        return Response(status_code=status.HTTP_202_ACCEPTED)
+    else:
+        return Response(status_code=status.HTTP_401_UNAUTHORIZED)

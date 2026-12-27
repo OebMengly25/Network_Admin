@@ -28,29 +28,32 @@ services:
     ports:
     - "5432:5432"
 
-  mongodb:
-    build:
-      context: .
-      dockerfile: mongodb/Dockerfile
-    container_name: mongdb_mengly
-    environment:
-      - MONGO_INITDB_ROOT_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
-      - MONGO_INITDB_ROOT_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
-    ports:
-      - "8578:27017"
   fastapi:
     build:
       context: .
       dockerfile: fastapi/dockerfile
-    container_name: fastapi_mengly
+    container_name: mengly_fastapi
     environment:
-      - MONGO_HOST=mongodb
-      - MONGO_USERNAME=${MONGO_INITDB_ROOT_USERNAME}
-      - MONGO_PASSWORD=${MONGO_INITDB_ROOT_PASSWORD}
+      - MONGO_INITDB_ROOT_USERNAME=$MONGO_INITDB_ROOT_USERNAME
+      - MONGO_INITDB_ROOT_PASSWORD=$MONGO_INITDB_ROOT_PASSWORD
+      - MONGO_HOST=$MONGO_HOST
+      - MONGO_PORT=$MONGO_PORT
+    ports:
+      - "8551:8000"
     depends_on:
       - mongodb
+
+  mongodb:
+    build:
+      context: .
+      dockerfile: mongodb/Dockerfile
+    container_name: mengly_mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=$MONGO_INITDB_ROOT_USERNAME
+      - MONGO_INITDB_ROOT_PASSWORD=$MONGO_INITDB_ROOT_PASSWORD
     ports:
-      - "7463:8000"
+      - "8552:27017"
+
   express:
     build:
       context: .

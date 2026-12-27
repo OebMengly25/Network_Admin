@@ -1,28 +1,36 @@
 from bson import ObjectId
 from pymongo import MongoClient
-import pymongo
 import os
-PROTOCOL = os.getenv("MONGO_PROTOCOL", "mongodb")
-USERNAME = os.getenv("MONGO_USERNAME", "admin")
-PASSWORD = os.getenv("MONGO_PASSWORD", "adminadmin")
-HOST = os.getenv("MONGO_HOST", "mongodb")
-PORT = int(os.getenv("MONGO_PORT", "27017"))
-DATABASE = "database"
+import hashlib
 
-client = MongoClient(f"{PROTOCOL}://{USERNAME}:{PASSWORD}@{HOST}:{PORT}")
-db = client[DATABASE]
+PROTOCOL = "mongodb"
+UESRNAME = os.getenv("MONGO_INITDB_ROOT_USERNAME")
+PASSWORD = os.getenv("MONGO_INITDB_ROOT_PASSWORD")
+HOST = os.getenv("MONGO_HOST")
+PORT = os.getenv("MONGO_PORT")
+
+client = MongoClient(f"{PROTOCOL}://{UESRNAME}:{PASSWORD}@{HOST}:{PORT}")
+db = client["mydatabase"]
+
 
 def create_collection(name: str):
     collections = db.list_collection_names()
     if name not in collections:
         db.create_collection(name)
 
+
 def create_user(username: str, password: str):
-    db["user"].insert_one({
-        "username": username,
-        "password": password
-    })
-    print("created")
+    try:
+        db["user"].insert_one(
+            {
+                "username": username,
+                "password": password,
+            }
+        )
+        print("created")
+    except Exception as e:
+        print(e)
+
 
 def read_user():
     result = []
@@ -32,40 +40,71 @@ def read_user():
     return result
 
 
+def update_user(id, username, password):
+    db["user"].update_one(
+        {
+            "_id": ObjectId(id),
+        },
+        {
+            "$set": {
+                "username": username,
+                "password": password,
+            }
+        },
+    )
+    print("updated")
+
+
 def delete_user(id):
-    db["user"].delete_one({
-        "_id": ObjectId(id),
-    })
+
+    db["user"].delete_one(
+        {
+            "_id": ObjectId(id),
+        }
+    )
     print("deleted")
 
 
-def update_user(id, username, password):
-    db["user"].update_one({
-        "_id": ObjectId(id),
-    }, {
-        "$set": {
-            "username": username,
-            "password": password
-        }
-    })
-    print("updated")
+def sign_up(username, password):
+    result = None
 
-def sign_up(username: str, password: str):
-    db["user"].insert_one({
-        "username": username,
-        "password": password
-    })
-    print("sign up")
+    try:
+        result = db["user"].insert_one(
+            {
+                "username": username,
+                "password": hashlib.sha256(password.encode()).hexdigest(),
+            }
+        )
+        print("signed up")
+
+    except Exception as e:
+        print(e)
+
+    if result is not None:
+        return True
+    else:
+        return False
 
 
+def sign_in(username, password):
+    result = None
+    try:
+        result = db["user"].find_one(
+            {
+                "username": username,
+                "password": hashlib.sha256(password.encode()).hexdigest(),
+            }
+        )
+    except Exception as e:
+        print(e)
 
-
+    if result is not None:
+        return True
+    else:
+        return False
 
 
 if __name__ == "__main__":
-    #create_collection("user")
-    #create_user("mengly", "mengly123")
-    #read_user()
-    #delete_user("6b2100c3b5c77971e0babc0b")
-    #update_user("6b2100a6974b2513135f1a97", "OEB MENGLY", "0976792272")
-    print(db.list_collection_names())
+    sign_up("admin", "testing")
+
+    # sign_in("admin", "admi")
