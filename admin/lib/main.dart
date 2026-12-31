@@ -94,7 +94,7 @@ class _MyHomePageState extends State<MyHomePage> {
     final dio = Dio();
     try {
       final r = await dio.post(
-        'http://localhost:8000/sign_in',
+        'http://server:8551/sign_in',
         queryParameters: {
           'username': username,
           'password': password,
